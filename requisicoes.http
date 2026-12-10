@@ -1,0 +1,11 @@
+@url = http://localhost:8080
+
+GET http://localhost:8080/conteudos
+
+###
+
+GET http://localhost:8080/conteudos/93
+
+###
+
+POST http://localhost:8080/conteudos

@@ -1,31 +1,43 @@
-package br.com.academiadosdevs.streamverse;
+package br.com.academiadosdevs.streamverse.controller;
 
 import org.springframework.web.bind.annotation.RestController;
+
+import br.com.academiadosdevs.streamverse.model.Conteudo;
+import br.com.academiadosdevs.streamverse.service.ConteudoService;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import java.util.List;
 
 
 @RequestMapping("/conteudos")   
 @RestController 
 public class ConteudoController {
+    private final ConteudoService conteudoService;
+
+    public ConteudoController(ConteudoService conteudoService) {
+        this.conteudoService = conteudoService;
+    }
+
     //Endpoits
     //Buscar
 
     //Pega todos os conteudos e lista
     @GetMapping
-    public String listar(){
-        return "Listando conteudos...";
+    public List<Conteudo> listar(){
+        return conteudoService.listar();
     }
     //Cadastro conteudo
 
     @PostMapping 
     //JSON no corpo da requisição
     public Conteudo cadastrar(@RequestBody Conteudo conteudo){
-        return conteudo;
+        return conteudoService.cadastrar(conteudo);
     }
     //Deletar 
 

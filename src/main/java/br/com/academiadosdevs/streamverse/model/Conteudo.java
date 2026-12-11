@@ -1,10 +1,20 @@
-package br.com.academiadosdevs.streamverse;
+package br.com.academiadosdevs.streamverse.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity 
 public class Conteudo {
+    @Id 
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
     private String titulo;
 
-
+    public Conteudo() {
+    }
     
     public Long getId() {
         return id;

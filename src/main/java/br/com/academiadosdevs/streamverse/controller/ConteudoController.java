@@ -4,7 +4,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.academiadosdevs.streamverse.model.Conteudo;
 import br.com.academiadosdevs.streamverse.service.ConteudoService;
-
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,7 +12,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
-
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 
 @RequestMapping("/conteudos")   
 @RestController 
@@ -36,33 +36,43 @@ public class ConteudoController {
 
     @PostMapping 
     //JSON no corpo da requisição
-    public Conteudo cadastrar(@RequestBody Conteudo conteudo){
-        return conteudoService.cadastrar(conteudo);
+    public ResponseEntity<Conteudo> cadastrar(@RequestBody Conteudo conteudo){
+        Conteudo salvo = conteudoService.cadastrar(conteudo);
+        return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
+        
     }
     //Deletar 
 
     @DeleteMapping("/{id}")
-    public String excluir(@PathVariable Long id){
-        return "Deletando conteudo de id: "+ id;
+    public ResponseEntity<Void> excluir(@PathVariable Long id){
+        boolean excluido = conteudoService.excluir(id);
+        if(!excluido){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
     //Alterar
 
     @PutMapping("/{id}")
     // Qual queremos atualizar
     // Conteudo atualizado
-    public String alterar(@PathVariable Long id, @RequestBody Conteudo conteudo){
-        String titulo = conteudo.getTitulo();
-        return "Alterando conteudo de titulo para: "+ titulo;
+    public ResponseEntity<Conteudo> alterar(@PathVariable Long id, @RequestBody Conteudo conteudo){
+        Conteudo atualizado = conteudoService.atualizar(id, conteudo);
+        if( atualizado == null){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(atualizado);
     }
     //Buscar especifico
 
     //Variavel de caminho - Path varable
     @GetMapping("/{id}")
-    public String buscarPorId(@PathVariable Long id){
-
-        if(id < 100){
-            return "Id menor que 100";
+    public ResponseEntity<Conteudo> buscarPorId(@PathVariable Long id){
+        Conteudo conteudo = conteudoService.buscarPorId(id);
+        if(conteudo == null){
+            return ResponseEntity.notFound().build();
         }
-        return "O id "+ id+ " não é permitido";
+        return ResponseEntity.ok(conteudo);
+        
     }
 }

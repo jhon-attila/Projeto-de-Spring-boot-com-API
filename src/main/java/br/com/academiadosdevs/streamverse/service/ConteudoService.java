@@ -14,17 +14,40 @@ public class ConteudoService {
         this.conteudoRepository = conteudoRepository;
     }
 
-    //Listar() -> Repository e vai pedir para listar
     public List<Conteudo> listar(){
-        // retorna uma lista de objetos do tipo conteudo
         return conteudoRepository.findAll();
     }
 
-    //Cadastrar() -> Repository e vai pedir para cadastrar
     public Conteudo cadastrar(Conteudo conteudo){
-        // pedir para o repositrory cadastrar
-        // retorno o objeto cadastrado
+  
+        return conteudoRepository.save(conteudo);   
+    }
+
+    //atualizar
+    public Conteudo atualizar(Long id, Conteudo dados){
+        Conteudo conteudo = conteudoRepository.findById(id).orElse(null);
+        if(conteudo ==  null){
+            return null;
+        }
+        conteudo.setTitulo(dados.getTitulo());
+        conteudo.setDescricao(dados.getDescricao());
+        conteudo.setTipo(dados.getTipo());
+        conteudo.setGenero(dados.getGenero());
+        conteudo.setUrlCapa(dados.getUrlCapa());
+        conteudo.setUrlBanner(dados.getUrlBanner());
         return conteudoRepository.save(conteudo);
+    }
+    //excluir
+    public boolean excluir(Long id){
+        if(!conteudoRepository.existsById(id)){
+            return false;
+        }
+        conteudoRepository.deleteById(id);
+        return true;
         
+    }
+
+    public Conteudo buscarPorId(Long id){
+        return conteudoRepository.findById(id).orElse(null);
     }
 }

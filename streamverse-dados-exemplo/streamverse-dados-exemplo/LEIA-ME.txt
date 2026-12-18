@@ -1,0 +1,20 @@
+StreamVerse: dados de exemplo (Dia 3)
+
+O que tem aqui
+- imagens/            16 imagens de capa e banner, sem obra real.
+- DadosDeExemplo.java  classe que cadastra 18 conteudos e 32 videos no seu banco.
+
+Como usar
+1. Copie a pasta "imagens" para dentro da pasta do seu front, do lado do index.html.
+   Fica assim: streamverse-front/imagens/road-film.jpg
+2. Copie DadosDeExemplo.java para src/main/java/br/com/academiadosdevs/streamverse/
+   (a mesma pasta da classe StreamverseApplication).
+3. Rode a API. A classe roda sozinha na partida e cadastra tudo.
+   Ela so cadastra se a tabela conteudo estiver vazia. Se ja tem conteudo de ontem,
+   apague no Supabase antes (os videos vao junto) ou ela nao faz nada.
+4. Os 32 videos ja vem com link: filmes abertos da Blender (Big Buck Bunny, Sintel,
+   Tears of Steel e outros), que aceitam tocar dentro do site.
+   Quer outro video? Troque o link. O front aceita watch?v=, youtu.be e embed.
+
+Precisa das classes Video, VideoRepository e do relacionamento @ManyToOne
+feitos na aula do Dia 3. Sem eles a classe nao compila.

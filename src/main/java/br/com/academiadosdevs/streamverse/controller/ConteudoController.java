@@ -1,7 +1,5 @@
 package br.com.academiadosdevs.streamverse.controller;
-
 import org.springframework.web.bind.annotation.RestController;
-
 import br.com.academiadosdevs.streamverse.model.Conteudo;
 import br.com.academiadosdevs.streamverse.service.ConteudoService;
 import org.springframework.web.bind.annotation.GetMapping;
